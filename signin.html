@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MediRelay sign-in screen prototype">
+  <title>Sign in | MediRelay</title>
+  <style>
+    :root { color-scheme: light; --ink:#183333; --muted:#526c68; --teal:#087f70; --mint:#e4f4ef; --line:#d8e7e2; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; display:grid; grid-template-columns:1fr 1fr; font:16px/1.5 Arial,sans-serif; color:var(--ink); background:#f5f9f8; }
+    .story { display:flex; flex-direction:column; justify-content:space-between; padding:clamp(28px,6vw,80px); background:var(--mint); }
+    .brand { color:var(--teal); font-size:1.35rem; font-weight:700; text-decoration:none; }
+    .story-copy { max-width:480px; padding:70px 0; }
+    .eyebrow { color:var(--teal); font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:.55rem 0 1rem; font-size:clamp(2.3rem,5vw,4.2rem); line-height:1.08; }
+    .story-copy p { color:var(--muted); font-size:1.08rem; }
+    .story small { color:var(--muted); }
+    .panel { display:grid; place-items:center; padding:32px 22px; }
+    .card { width:min(100%,430px); padding:clamp(26px,4vw,42px); background:white; border:1px solid var(--line); border-radius:16px; box-shadow:0 16px 50px #1833330b; }
+    h2 { margin:0 0 6px; font-size:1.8rem; }
+    .intro { margin:0 0 26px; color:var(--muted); }
+    label { display:block; margin:16px 0 6px; font-weight:700; font-size:.92rem; }
+    input { width:100%; min-height:48px; padding:11px 13px; border:1px solid #b8cbc5; border-radius:8px; font:inherit; color:var(--ink); }
+    input:focus { outline:3px solid #087f7033; border-color:var(--teal); }
+    .password-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    button { font:inherit; cursor:pointer; }
+    .text-button { border:0; padding:4px 0; color:var(--teal); background:transparent; font-weight:700; }
+    .submit { width:100%; min-height:49px; margin-top:23px; border:0; border-radius:8px; color:white; background:var(--teal); font-weight:700; }
+    .submit:hover { background:#06695d; }
+    .notice { min-height:24px; margin:13px 0 0; color:#9a431e; font-size:.9rem; }
+    .prototype { margin:22px 0 0; padding:12px 14px; border-radius:8px; color:#526c68; background:#f2f7f5; font-size:.83rem; }
+    .back { display:inline-block; margin-top:18px; color:var(--teal); font-weight:700; text-decoration:none; }
+    @media (max-width:760px) { body { grid-template-columns:1fr; } .story { min-height:240px; padding:25px 25px 10px; } .story-copy { padding:38px 0 20px; } .story h1 { font-size:2.5rem; } .panel { align-items:start; padding-top:20px; } }
+  </style>
+</head>
+<body>
+  <aside class="story" aria-label="About MediRelay">
+    <a class="brand" href="index.html">MediRelay</a>
+    <div class="story-copy">
+      <div class="eyebrow">Care, connected</div>
+      <h1>Your healthcare, in one place.</h1>
+      <p>Sign in to continue to appointment discovery and patient communication.</p>
+    </div>
+    <small>Healthcare workflows made simpler.</small>
+  </aside>
+  <main class="panel">
+    <section class="card" aria-labelledby="signin-title">
+      <h2 id="signin-title">Welcome back</h2>
+      <p class="intro">Enter your details to continue.</p>
+      <form id="signin-form">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="username" required placeholder="you@example.com">
+        <div class="password-row">
+          <label for="password">Password</label>
+          <button class="text-button" id="toggle-password" type="button" aria-pressed="false">Show</button>
+        </div>
+        <input id="password" name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="At least 8 characters">
+        <button class="submit" type="submit">Sign in</button>
+        <p class="notice" id="notice" role="status" aria-live="polite"></p>
+      </form>
+      <p class="prototype">Prototype screen only. Authentication is not connected; this page does not send or save credentials.</p>
+      <a class="back" href="index.html">← Back to MediRelay</a>
+    </section>
+  </main>
+  <script>
+    const password = document.querySelector("#password");
+    const toggle = document.querySelector("#toggle-password");
+    const form = document.querySelector("#signin-form");
+    const notice = document.querySelector("#notice");
+
+    toggle.addEventListener("click", () => {
+      const showing = password.type === "password";
+      password.type = showing ? "text" : "password";
+      toggle.textContent = showing ? "Hide" : "Show";
+      toggle.setAttribute("aria-pressed", String(showing));
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      notice.textContent = "Demo only: connect a secure authentication service before signing in.";
+      password.value = "";
+    });
+  </script>
+</body>
+</html>
